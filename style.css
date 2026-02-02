@@ -1,0 +1,404 @@
+/* ========================================
+   CỜ TƯỚNG - XIANGQI MASTER
+   Modern CSS with Dark Mode Support
+   ======================================== */
+
+:root {
+    /* Light Mode Colors */
+    --bg-primary: #f5f5dc;
+    --bg-secondary: #ffffff;
+    --bg-board: #d4a76a;
+    --text-primary: #2c1810;
+    --text-secondary: #5a4a3a;
+    --border-color: #8b6f47;
+    --shadow: rgba(0, 0, 0, 0.1);
+    --shadow-heavy: rgba(0, 0, 0, 0.3);
+    
+    /* Board Colors */
+    --board-line: #3a2820;
+    --board-bg: #d4a76a;
+    --board-river: #c4966a;
+    --board-palace: rgba(139, 111, 71, 0.1);
+    
+    /* Piece Colors */
+    --piece-red: #c41e3a;
+    --piece-black: #1a1a1a;
+    --piece-bg: #f5e6d3;
+    --piece-border: #3a2820;
+    
+    /* Highlight Colors */
+    --highlight-select: rgba(65, 105, 225, 0.4);
+    --highlight-valid: rgba(34, 139, 34, 0.3);
+    --highlight-capture: rgba(220, 20, 60, 0.3);
+    --highlight-check: rgba(255, 69, 0, 0.5);
+    
+    /* UI Colors */
+    --btn-primary: #c41e3a;
+    --btn-secondary: #5a4a3a;
+    --btn-hover: #a01828;
+    
+    /* Dimensions */
+    --board-size: 600px;
+    --cell-size: 60px;
+}
+
+[data-theme="dark"] {
+    /* Dark Mode Colors */
+    --bg-primary: #1a1a1a;
+    --bg-secondary: #2d2d2d;
+    --bg-board: #3a2820;
+    --text-primary: #e0e0e0;
+    --text-secondary: #b0b0b0;
+    --border-color: #5a4a3a;
+    --shadow: rgba(0, 0, 0, 0.3);
+    --shadow-heavy: rgba(0, 0, 0, 0.6);
+    
+    --board-line: #d4a76a;
+    --board-bg: #3a2820;
+    --board-river: #2a1810;
+    --board-palace: rgba(212, 167, 106, 0.1);
+    
+    --piece-red: #ff4757;
+    --piece-black: #e0e0e0;
+    --piece-bg: #4a3830;
+    --piece-border: #d4a76a;
+}
+
+/* ========================================
+   RESET & BASE
+   ======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+    background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+    color: var(--text-primary);
+    min-height: 100vh;
+    transition: all 0.3s ease;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* ========================================
+   HEADER
+   ======================================== */
+
+.game-header {
+    text-align: center;
+    padding: 30px 0;
+    position: relative;
+}
+
+.game-header h1 {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: var(--piece-red);
+    text-shadow: 2px 2px 4px var(--shadow);
+    letter-spacing: 2px;
+}
+
+.theme-toggle {
+    position: absolute;
+    top: 30px;
+    right: 20px;
+}
+
+#themeToggle {
+    background: var(--bg-secondary);
+    border: 2px solid var(--border-color);
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px var(--shadow);
+}
+
+#themeToggle:hover {
+    transform: scale(1.1);
+    box-shadow: 0 4px 12px var(--shadow-heavy);
+}
+
+/* ========================================
+   GAME CONTAINER
+   ======================================== */
+
+.game-container {
+    display: grid;
+    grid-template-columns: 250px 1fr 250px;
+    gap: 30px;
+    margin-top: 20px;
+}
+
+/* ========================================
+   INFO PANEL (LEFT)
+   ======================================== */
+
+.info-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.player-info {
+    background: var(--bg-secondary);
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 4px 12px var(--shadow);
+    border: 3px solid var(--border-color);
+}
+
+.player-info.red-player {
+    border-color: var(--piece-red);
+}
+
+.player-info.black-player {
+    border-color: var(--piece-black);
+}
+
+.player-info h3 {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.captured-pieces {
+    min-height: 60px;
+    padding: 10px;
+    background: var(--bg-primary);
+    border-radius: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.game-status {
+    background: var(--bg-secondary);
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 4px 12px var(--shadow);
+    text-align: center;
+}
+
+.turn-indicator {
+    font-size: 1.3rem;
+    font-weight: bold;
+    padding: 15px;
+    background: linear-gradient(135deg, var(--piece-red), #8b0000);
+    color: white;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.check-status {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: var(--piece-red);
+    min-height: 30px;
+}
+
+/* ========================================
+   BOARD CONTAINER (CENTER)
+   ======================================== */
+
+.board-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+#gameBoard {
+    border: 5px solid var(--border-color);
+    border-radius: 10px;
+    box-shadow: 0 8px 24px var(--shadow-heavy);
+    background: var(--board-bg);
+    cursor: pointer;
+    display: block;
+}
+
+.board-overlay {
+    position: absolute;
+    pointer-events: none;
+}
+
+/* ========================================
+   CONTROL PANEL (RIGHT)
+   ======================================== */
+
+.control-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.game-mode,
+.game-controls,
+.game-save,
+.game-stats {
+    background: var(--bg-secondary);
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 4px 12px var(--shadow);
+}
+
+.control-panel h3 {
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+    color: var(--text-primary);
+}
+
+/* Buttons */
+.btn {
+    width: 100%;
+    padding: 12px 20px;
+    margin: 5px 0;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 6px var(--shadow);
+}
+
+.btn-primary {
+    background: var(--btn-primary);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--btn-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px var(--shadow-heavy);
+}
+
+.btn-secondary {
+    background: var(--btn-secondary);
+    color: white;
+}
+
+.btn-secondary:hover {
+    background: #3a2820;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px var(--shadow-heavy);
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Select */
+select {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+select:focus {
+    outline: none;
+    border-color: var(--piece-red);
+}
+
+/* Stats */
+.stats-content {
+    padding: 10px;
+    background: var(--bg-primary);
+    border-radius: 8px;
+}
+
+.stats-content p {
+    margin: 8px 0;
+    font-size: 1rem;
+}
+
+/* ========================================
+   FOOTER
+   ======================================== */
+
+.game-footer {
+    text-align: center;
+    margin-top: 40px;
+    padding: 20px;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+/* ========================================
+   ANIMATIONS
+   ======================================== */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+.game-container > * {
+    animation: fadeIn 0.5s ease-out;
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+
+@media (max-width: 1200px) {
+    .game-container {
+        grid-template-columns: 200px 1fr 200px;
+        gap: 20px;
+    }
+    
+    .game-header h1 {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 900px) {
+    .game-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .info-panel,
+    .control-panel {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+    
+    .info-panel > *,
+    .control-panel > * {
+        flex: 1;
+        min-width: 200px;
+    }
+}
